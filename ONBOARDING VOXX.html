@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onboarding de Cliente - Agência de Marketing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #00D9FF;
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #00D9FF, #0080FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #00D9FF;
+            font-size: 1.1em;
+        }
+
+        .error-box {
+            background: rgba(255, 68, 68, 0.1);
+            border: 2px solid #FF4444;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            color: #FF4444;
+        }
+
+        .error-box h3 {
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 68, 68, 0.5);
+        }
+
+        .error-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .error-list li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .error-list li:before {
+            content: "✗";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .form-section {
+            background: rgba(0, 20, 40, 0.6);
+            border: 2px solid #00D9FF;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .form-section h2 {
+            color: #00D9FF;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #00D9FF;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .form-group small {
+            display: block;
+            color: #0080FF;
+            font-size: 0.85em;
+            margin-top: 4px;
+            font-style: italic;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group input[type="date"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: #0a1428;
+            border: 2px solid #00D9FF;
+            border-radius: 8px;
+            color: #00D9FF;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group input[type="number"]:focus,
+        .form-group input[type="date"]:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            background-color: rgba(0, 217, 255, 0.1);
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.4);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(0, 217, 255, 0.5);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+        }
+
+        .risk-section {
+            background: rgba(0, 20, 40, 0.6);
+            border: 2px solid #00D9FF;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+            margin: 30px 0;
+        }
+
+        .risk-section h2 {
+            color: #00D9FF;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+        }
+
+        .tabs-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: rgba(0, 217, 255, 0.2);
+            border: 2px solid #00D9FF;
+            color: #00D9FF;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .tab-btn:hover {
+            background: rgba(0, 217, 255, 0.4);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #00D9FF, #0080FF);
+            color: #000000;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .risk-indicator {
+            background: rgba(0, 217, 255, 0.1);
+            border: 2px solid #00D9FF;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .risk-level {
+            font-size: 2em;
+            font-weight: bold;
+            margin: 10px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .risk-low {
+            color: #00FF00;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+        }
+
+        .risk-medium {
+            color: #FFD700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .risk-high {
+            color: #FF4444;
+            text-shadow: 0 0 10px rgba(255, 68, 68, 0.5);
+        }
+
+        .risk-details {
+            background: rgba(0, 217, 255, 0.05);
+            border-left: 4px solid #00D9FF;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .risk-details p {
+            margin: 8px 0;
+            color: #e0e0e0;
+            font-size: 0.95em;
+        }
+
+        .risk-details strong {
+            color: #00D9FF;
+        }
+
+        .recommendations {
+            background: rgba(0, 217, 255, 0.05);
+            border-left: 4px solid #0080FF;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        .recommendations h4 {
+            color: #0080FF;
+            margin-bottom: 10px;
+        }
+
+        .recommendations ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .recommendations li {
+            color: #e0e0e0;
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .recommendations li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #00D9FF;
+        }
+
+        .analytics-card {
+            background: rgba(0, 217, 255, 0.05);
+            border: 2px solid #00D9FF;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .analytics-card h4 {
+            color: #00D9FF;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            text-shadow: 0 0 5px rgba(0, 217, 255, 0.3);
+        }
+
+        .metric-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .metric-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .metric-item {
+            background: rgba(0, 20, 40, 0.6);
+            padding: 15px;
+            border-left: 4px solid #00D9FF;
+            border-radius: 5px;
+        }
+
+        .metric-label {
+            color: #00D9FF;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .metric-value {
+            color: #0080FF;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .alert-box {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 5px solid;
+        }
+
+        .alert-success {
+            background: rgba(0, 255, 0, 0.1);
+            border-left-color: #00FF00;
+            color: #00FF00;
+        }
+
+        .alert-warning {
+            background: rgba(255, 215, 0, 0.1);
+            border-left-color: #FFD700;
+            color: #FFD700;
+        }
+
+        .alert-danger {
+            background: rgba(255, 68, 68, 0.1);
+            border-left-color: #FF4444;
+            color: #FF4444;
+        }
+
+        .alert-info {
+            background: rgba(0, 150, 255, 0.1);
+            border-left-color: #0096FF;
+            color: #0096FF;
+        }
+
+        .projection-box {
+            background: rgba(0, 80, 255, 0.1);
+            border: 2px solid #0080FF;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .projection-box h4 {
+            color: #0080FF;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px rgba(0, 128, 255, 0.3);
+        }
+
+        .button-section {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1em;
+            font-weight: bold;
+            border: 2px solid #00D9FF;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00D9FF, #0080FF);
+            color: #000000;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #00D9FF;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 217, 255, 0.1);
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
+        }
+
+        .summary-section {
+            background: rgba(0, 20, 40, 0.6);
+            border: 2px solid #00D9FF;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+            margin-top: 30px;
+        }
+
+        .summary-section h2 {
+            color: #00D9FF;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+        }
+
+        .summary-content {
+            background: rgba(0, 217, 255, 0.05);
+            border: 1px solid #00D9FF;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            max-height: 600px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            line-height: 1.5;
+            color: #e0e0e0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .summary-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .summary-content::-webkit-scrollbar-track {
+            background: rgba(0, 217, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .summary-content::-webkit-scrollbar-thumb {
+            background: #00D9FF;
+            border-radius: 10px;
+        }
+
+        .copy-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #00D9FF, #0080FF);
+            color: #000000;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+        }
+
+        .copy-notification.show {
+            opacity: 1;
+        }
+
+        .intro-text {
+            background: rgba(0, 217, 255, 0.1);
+            border: 2px solid #00D9FF;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .intro-text strong {
+            color: #00D9FF;
+        }
+
+        .metric-row-full {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .score-card {
+            background: rgba(0, 217, 255, 0.1);
+            border: 2px solid #00D9FF;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .score-value {
+            font-size: 3em;
+            font-weight: bold;
+            color: #00D9FF;
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+        }
+
+        .score-label {
+            color: #b0b0b0;
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+
+        .social-media-box {
+            background: rgba(255, 100, 0, 0.1);
+            border: 2px solid #FF6400;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            color: #FF6400;
+        }
+
+        .social-media-box h4 {
+            color: #FF6400;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px rgba(255, 100, 0, 0.3);
+        }
+
+        .social-media-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .social-media-box li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .social-media-box li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #FF6400;
+        }
+
+        .payment-schedule {
+            background: rgba(0, 150, 255, 0.1);
+            border: 2px solid #0096FF;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .payment-schedule h4 {
+            color: #0096FF;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px rgba(0, 150, 255, 0.3);
+        }
+
+        .payment-item {
+            background: rgba(0, 20, 40, 0.6);
+            padding: 12px;
+            margin: 8px 0;
+            border-left: 4px solid #0096FF;
+            border-radius: 5px;
+        }
+
+        .conversion-insight {
+            background: rgba(0, 200, 255, 0.1);
+            border: 2px solid #00C8FF;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            color: #00C8FF;
+        }
+
+        .conversion-insight h4 {
+            color: #00C8FF;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px rgba(0, 200, 255, 0.3);
+        }
+
+        .conversion-insight ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .conversion-insight li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            color: #b0b0b0;
+        }
+
+        .conversion-insight li:before {
+            content: "🎯";
+            position: absolute;
+            left: 0;
+        }
+
+        .conversion-insight strong {
+            color: #00C8FF;
+        }
+
+        .platform-breakdown {
+            background: rgba(100, 200, 255, 0.1);
+            border: 2px solid #64C8FF;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .platform-breakdown h4 {
+            color: #64C8FF;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px rgba(100, 200, 255, 0.3);
+        }
+
+        .platform-item {
+            background: rgba(0, 20, 40, 0.6);
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #64C8FF;
+            border-radius: 5px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+        }
+
+        .platform-label {
+            color: #64C8FF;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .platform-value {
+            color: #b0b0b0;
+            font-size: 1em;
+        }
+
+        .doctors-info-box {
+            background: rgba(0, 200, 100, 0.1);
+            border: 2px solid #00C864;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .doctors-info-box h4 {
+            color: #00C864;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px rgba(0, 200, 100, 0.3);
+        }
+
+        .doctors-info-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .doctors-info-box li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            color: #b0b0b0;
+        }
+
+        .doctors-info-box li:before {
+            content: "👨‍⚕️";
+            position: absolute;
+            left: 0;
+        }
+
+        .doctors-info-box strong {
+            color: #00C864;
+        }
+
+        .cultural-box {
+            background: rgba(200, 150, 0, 0.1);
+            border: 2px solid #FFB800;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .cultural-box h4 {
+            color: #FFB800;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px rgba(255, 184, 0, 0.3);
+        }
+
+        .cultural-insights {
+            background: rgba(0, 20, 40, 0.6);
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #FFB800;
+            border-radius: 5px;
+            color: #e0e0e0;
+        }
+
+        .cultural-insights strong {
+            color: #FFB800;
+        }
+
+        .cultural-insights h5 {
+            color: #FFB800;
+            margin-top: 10px;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 ONBOARDING DE CLIENTE</h1>
+            <p>Agência de Marketing - Planejamento Estratégico de Campanhas</p>
+        </div>
+
+        <div class="intro-text">
+            <strong>Bem-vindo! 🚀</strong><br>
+            Preencha todas as informações abaixo para que nossa equipe possa estruturar a melhor estratégia de investimento em campanhas digitais. Todos os dados serão analisados em tempo real para garantir viabilidade e rentabilidade.
+        </div>
+
+        <div id="erroContainer"></div>
+
+        <!-- FORMULÁRIO -->
+        <div class="form-section">
+            <h2>📋 DADOS DO CLIENTE</h2>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nomeCliente">Nome do Cliente/Empresa *</label>
+                    <input type="text" id="nomeCliente" placeholder="Ex: Clínica Dr. Silva">
+                </div>
+                <div class="form-group">
+                    <label for="nomeResponsavel">Nome do Responsável *</label>
+                    <input type="text" id="nomeResponsavel" placeholder="Ex: Dr. João Silva">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nomeFinanceiro">Nome do Responsável Financeiro *</label>
+                    <input type="text" id="nomeFinanceiro" placeholder="Ex: Maria Silva">
+                </div>
+                <div class="form-group">
+                    <label for="dataHoje">Data de Hoje (Para Cálculo de Pagamentos) *</label>
+                    <input type="date" id="dataHoje">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="quantidadeTomadas">Quantas tomadas desejam no investimento? (1, 2, 3, 4, etc) *</label>
+                    <input type="number" id="quantidadeTomadas" placeholder="Ex: 4" min="1" step="1">
+                </div>
+                <div class="form-group">
+                    <label for="cidade">Cidade Principal *</label>
+                    <input type="text" id="cidade" placeholder="Ex: São Paulo">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="cidadesVizinhas">Cidades Vizinhas</label>
+                <input type="text" id="cidadesVizinhas" placeholder="Ex: Guarulhos, Osasco, Barueri">
+            </div>
+
+            <h3 style="color: #00D9FF; margin-top: 25px; margin-bottom: 15px;">💰 INVESTIMENTOS POR PLATAFORMA</h3>
+            <div class="form-row-3">
+                <div class="form-group">
+                    <label for="investimentoMeta">Investimento em Meta Ads (R$) *</label>
+                    <input type="number" id="investimentoMeta" placeholder="Ex: 2000" min="0" step="100">
+                </div>
+                <div class="form-group">
+                    <label for="investimentoGoogle">Investimento em Google Ads (R$) *</label>
+                    <input type="number" id="investimentoGoogle" placeholder="Ex: 2000" min="0" step="100">
+                </div>
+                <div class="form-group">
+                    <label for="investimentoTikTok">Investimento em TikTok Ads (R$) *</label>
+                    <input type="number" id="investimentoTikTok" placeholder="Ex: 1000" min="0" step="100">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="metodoPagamento">Método de Pagamento para Gerenciadores *</label>
+                <select id="metodoPagamento">
+                    <option value="">Selecione...</option>
+                    <option value="Transferência Bancária">Transferência Bancária</option>
+                    <option value="Cartão de Crédito">Cartão de Crédito</option>
+                    <option value="Pix">Pix</option>
+                    <option value="Boleto">Boleto</option>
+                    <option value="Débito em Conta">Débito em Conta</option>
+                </select>
+            </div>
+
+            <h3 style="color: #00D9FF; margin-top: 25px; margin-bottom: 15px;">🎯 METAS</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="metaFaturamento">Meta de Faturamento (R$) *</label>
+                    <input type="number" id="metaFaturamento" placeholder="Ex: 100000" min="0" step="100">
+                </div>
+                <div class="form-group">
+                    <label for="ticketMedio">Ticket Médio (R$) *</label>
+                    <input type="number" id="ticketMedio" placeholder="Ex: 500" min="0" step="10">
+                </div>
+            </div>
+
+            <h3 style="color: #00D9FF; margin-top: 25px; margin-bottom: 15px;">📊 EXPECTATIVAS ANALÍTICAS</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="cplEsperado">Qual o CPL esperado? (Custo por Lead em R$) *</label>
+                    <input type="number" id="cplEsperado" placeholder="Ex: 50" min="0" step="1">
+                </div>
+                <div class="form-group">
+                    <label for="leadsDiarios">Quantos Leads/dia vocês esperam? *</label>
+                    <input type="number" id="leadsDiarios" placeholder="Ex: 20" min="0" step="1">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="taxaConversao">De cada 10 leads que chegam, quantos seu time comercial consegue converter em agendamento? *</label>
+                <input type="number" id="taxaConversao" placeholder="Ex: 3 (significa 30%)" min="0" max="10" step="0.1">
+                <small>💡 Se em cada 10 leads o time converte 3, isso significa 30% de taxa de conversão</small>
+            </div>
+
+            <h3 style="color: #00D9FF; margin-top: 25px; margin-bottom: 15px;">🌍 CONTEXTO CULTURAL E MERCADO - PARA CRIAR MATERIAIS</h3>
+            <div class="form-group">
+                <label for="culturaPontoDominante">Como é a cultura da região? Qual é o ponto dominante? (Que faz o povo da região se identificar) *</label>
+                <textarea id="culturaPontoDominante" placeholder="Ex: Região litorânea com público jovem e desportivo, forte cultura de turismo e lazer. Público valoriza saúde, bem-estar e estética..."></textarea>
+                <small>💡 Isso nos ajuda a criar conteúdo que resona com o público local</small>
+            </div>
+
+            <div class="form-group">
+                <label for="mercadoCaracteristicas">Como é o mercado nessa região? Qual é a concorrência? Como estão posicionadas? *</label>
+                <textarea id="mercadoCaracteristicas" placeholder="Ex: Mercado aquecido com 5-10 clínicas no entorno. Concorrentes posicionados como 'clínicas de luxo'. Oportunidade em atendimento rápido e acessível..."></textarea>
+                <small>💡 Informações do mercado para posicionar estrategicamente</small>
+            </div>
+
+            <div class="form-group">
+                <label for="comunicacaoRegiao">Como se comunicar com o pessoal dessa região? Qual é a linguagem que faz sentido para eles? *</label>
+                <textarea id="comunicacaoRegiao" placeholder="Ex: Público mais formal e conservador - evitar gírias. Valiza: educação, profissionalismo, resultados comprovados. Plataformas preferidas: Facebook (mamães), WhatsApp (grupos de bairro)..."></textarea>
+                <small>💡 Isso define o tom, estilo e canais de comunicação do seu material</small>
+            </div>
+
+            <h3 style="color: #00D9FF; margin-top: 25px; margin-bottom: 15px;">👨‍⚕️ INFORMAÇÕES DOS DOUTORES</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="fotoDoutores">Possui Fotos dos Doutores, Nome e CRO? *</label>
+                    <select id="fotoDoutores">
+                        <option value="">Selecione...</option>
+                        <option value="Sim, completo">Sim, temos fotos, nomes e CRO de todos</option>
+                        <option value="Parcial">Parcial - Faltam alguns dados</option>
+                        <option value="Não">Não, precisa organizar</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="fotoClinicaFora">Possui Foto da Clínica por Fora? *</label>
+                    <select id="fotoClinicaFora">
+                        <option value="">Selecione...</option>
+                        <option value="Sim, profissional">Sim, foto profissional</option>
+                        <option value="Sim, mas precisa melhorar">Sim, mas precisa melhorar qualidade</option>
+                        <option value="Não">Não temos</option>
+                    </select>
+                </div>
+            </div>
+
+            <h3 style="color: #00D9FF; margin-top: 25px; margin-bottom: 15px;">📞 CONTATOS DA CLÍNICA</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="numeroWhatsapp">Qual o Número de Captação (WhatsApp)? *</label>
+                    <input type="text" id="numeroWhatsapp" placeholder="Ex: (11) 98765-4321">
+                    <small>💡 Número que os leads devem contatar via WhatsApp</small>
+                </div>
+                <div class="form-group">
+                    <label for="numeroTelefone">Qual o Número de Telefone Fixo? *</label>
+                    <input type="text" id="numeroTelefone" placeholder="Ex: (11) 3456-7890">
+                    <small>💡 Telefone fixo da clínica para contato</small>
+                </div>
+            </div>
+
+            <h3 style="color: #00D9FF; margin-top: 25px; margin-bottom: 15px;">📱 CONTEÚDO E REDES SOCIAIS</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="frequenciaVideos">Com que frequência a clínica grava vídeos? *</label>
+                    <select id="frequenciaVideos">
+                        <option value="">Selecione...</option>
+                        <option value="Não grava">Não grava vídeos</option>
+                        <option value="1 vídeo por semana">1 vídeo por semana</option>
+                        <option value="2 vídeos por semana">2 vídeos por semana</option>
+                        <option value="3 ou mais vídeos por semana">3 ou mais vídeos por semana</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="frequenciaStorys">Com que frequência grava stories? *</label>
+                    <select id="frequenciaStorys">
+                        <option value="">Selecione...</option>
+                        <option value="Não grava">Não grava stories</option>
+                        <option value="1 story por semana">1 story por semana</option>
+                        <option value="2 stories por semana">2 stories por semana</option>
+                        <option value="3 ou mais stories por semana">3 ou mais stories por semana</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="equipamentosConteudo">A clínica possui equipamentos adequados para geração de conteúdo? *</label>
+                <select id="equipamentosConteudo">
+                    <option value="">Selecione...</option>
+                    <option value="Não, precisa investir">Não, precisa investir em equipamentos</option>
+                    <option value="Parcialmente, faltam alguns">Parcialmente, faltam alguns equipamentos</option>
+                    <option value="Sim, está bem equipada">Sim, está bem equipada</option>
+                    <option value="Excelente, pronto para gravar">Excelente, estúdio profissional pronto para gravar</option>
+                </select>
+            </div>
+
+            <h3 style="color: #00D9FF; margin-top: 25px; margin-bottom: 15px;">🏥 PROCEDIMENTOS</h3>
+            <div class="form-group">
+                <label for="procedimentosHighTicket">Quais Procedimentos HIGH TICKET deseja focar? *</label>
+                <textarea id="procedimentosHighTicket" placeholder="Ex: Implante Dentário, Prótese Fixa, Ortodontia..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="procedimentosMedioTicket">Quais Procedimentos MÉDIO TICKET deseja focar? *</label>
+                <textarea id="procedimentosMedioTicket" placeholder="Ex: Limpeza, Clareamento, Restauração..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="procedimentosNaoRealizam">Quais Procedimentos VOCÊS NÃO REALIZAM?</label>
+                <textarea id="procedimentosNaoRealizam" placeholder="Ex: Cirurgia Maxilar, Transplante de Osso, etc..."></textarea>
+            </div>
+
+            <h3 style="color: #00D9FF; margin-top: 25px; margin-bottom: 15px;">📁 MATERIAIS E ACESSO</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="temDriver">Vocês têm algum driver com materiais? *</label>
+                    <select id="temDriver">
+                        <option value="">Selecione...</option>
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="linkDriver">Link do Driver/Materiais</label>
+                    <input type="text" id="linkDriver" placeholder="Ex: https://drive.google.com/...">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="cro">CRO - Código do Conselho Regional de Odontologia *</label>
+                <input type="text" id="cro" placeholder="Ex: 12345/SP">
+            </div>
+
+            <h3 style="color: #00D9FF; margin-top: 25px; margin-bottom: 15px;">📱 ACESSO INSTAGRAM</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="instagramLogin">Login do Instagram</label>
+                    <input type="text" id="instagramLogin" placeholder="Ex: usuario@email.com ou @usuario">
+                </div>
+                <div class="form-group">
+                    <label for="instagramSenha">Senha do Instagram</label>
+                    <input type="text" id="instagramSenha" placeholder="●●●●●●●●">
+                </div>
+            </div>
+
+            <h3 style="color: #00D9FF; margin-top: 25px; margin-bottom: 15px;">🎂 DATAS IMPORTANTES</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="aniversarioDr">Data de Aniversário do Dr. (DD/MM)</label>
+                    <input type="text" id="aniversarioDr" placeholder="Ex: 15/03">
+                </div>
+                <div class="form-group">
+                    <label for="aniversarioClinica">Data de Aniversário da Clínica (DD/MM)</label>
+                    <input type="text" id="aniversarioClinica" placeholder="Ex: 22/08">
+                </div>
+                <div class="form-group">
+                    <label for="aniversarioCidade">Data de Aniversário da Cidade (DD/MM)</label>
+                    <input type="text" id="aniversarioCidade" placeholder="Ex: 10/11">
+                </div>
+            </div>
+
+            <h3 style="color: #00D9FF; margin-top: 25px; margin-bottom: 15px;">🎨 MATERIAIS E CRIATIVO</h3>
+            <div class="form-group">
+                <label for="usarMateriais">Deseja utilizar somente material da clínica ou podemos utilizar da rede? *</label>
+                <select id="usarMateriais">
+                    <option value="">Selecione...</option>
+                    <option value="Somente material da clínica">Somente material da clínica</option>
+                    <option value="Podemos utilizar da rede também">Podemos utilizar da rede também</option>
+                    <option value="Misturado - material próprio + rede">Misturado - material próprio + rede</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- CALCULADORA DE RISCO E ANÁLISE ANALÍTICA -->
+        <div class="risk-section">
+            <h2>⚠️ CALCULADORA DE RISCO & ANÁLISE COMPLETA</h2>
+
+            <div class="tabs-container">
+                <button class="tab-btn active" onclick="ativarAba('abaRisco', event)">📊 Análise de Risco</button>
+                <button class="tab-btn" onclick="ativarAba('abaAnalytics', event)">📈 Análise Analítica</button>
+                <button class="tab-btn" onclick="ativarAba('abaProjecoes', event)">🎯 Projeções</button>
+                <button class="tab-btn" onclick="ativarAba('abaScore', event)">⭐ Pontuação de Conteúdo</button>
+                <button class="tab-btn" onclick="ativarAba('abaCalendario', event)">📅 Calendário de Pagamentos</button>
+                <button class="tab-btn" onclick="ativarAba('abaCultural', event)">🌍 Contexto Cultural</button>
+            </div>
+
+            <!-- ABA 1: RISCO -->
+            <div id="abaRisco" class="tab-content active">
+                <div class="risk-indicator">
+                    <div style="color: #00D9FF;">NÍVEL DE RISCO DO INVESTIMENTO</div>
+                    <div class="risk-level" id="riskLevel">Clique em CALCULAR TUDO</div>
+                    <div style="font-size: 0.9em; color: #b0b0b0; margin-top: 10px;" id="riskPercentage"></div>
+                </div>
+
+                <div class="risk-details">
+                    <p><strong>Investimento Total:</strong> <span id="investimentoTotal">R$ 0,00</span></p>
+                    <p><strong>Meta de Faturamento:</strong> <span id="metaFaturamentoDisplay">R$ 0,00</span></p>
+                    <p><strong>% de Investimento vs Faturamento:</strong> <span id="percentualInvestimento">0%</span></p>
+                    <p><strong>Ticket Médio:</strong> <span id="ticketMedioDisplay">R$ 0,00</span></p>
+                    <p><strong>Clientes Necessários:</strong> <span id="clientesNecessarios">0</span></p>
+                </div>
+
+                <div class="platform-breakdown">
+                    <h4>🌐 Distribuição por Plataforma</h4>
+                    <div class="platform-item">
+                        <div>
+                            <div class="platform-label">Meta Ads</div>
+                            <div class="platform-value" id="displayMeta">R$ 0,00</div>
+                        </div>
+                        <div>
+                            <div class="platform-label">Google Ads</div>
+                            <div class="platform-value" id="displayGoogle">R$ 0,00</div>
+                        </div>
+                        <div>
+                            <div class="platform-label">TikTok Ads</div>
+                            <div class="platform-value" id="displayTikTok">R$ 0,00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="doctors-info-box" id="doctorsInfoBox">
+                    <h4>👨‍⚕️ Status: Informações dos Doutores</h4>
+                    <ul id="doctorsInfoList">
+                        <li>Preencha o formulário para análise</li>
+                    </ul>
+                </div>
+
+                <div class="recommendations">
+                    <h4>💡 RECOMENDAÇÕES</h4>
+                    <ul id="recommendationsList">
+                        <li>Preencha o formulário e clique em CALCULAR TUDO</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ABA 2: ANALYTICS -->
+            <div id="abaAnalytics" class="tab-content">
+                <div class="analytics-card">
+                    <h4>💰 ANÁLISE DE CUSTO POR LEAD (CPL)</h4>
+                    
+                    <div class="metric-row">
+                        <div class="metric-item">
+                            <div class="metric-label">CPL ESPERADO</div>
+                            <div class="metric-value" id="cplEsperadoDisplay">R$ 0,00</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">CPL CALCULADO</div>
+                            <div class="metric-value" id="cplCalculado">R$ 0,00</div>
+                        </div>
+                    </div>
+
+                    <div id="cplAlertBox"></div>
+                </div>
+
+                <div class="analytics-card">
+                    <h4>📱 PROJEÇÃO DE LEADS DIÁRIOS</h4>
+                    
+                    <div class="metric-row">
+                        <div class="metric-item">
+                            <div class="metric-label">LEADS/DIA ESPERADOS</div>
+                            <div class="metric-value" id="leadsDiariosEsperadosDisplay">0</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">LEADS/DIA POSSÍVEIS</div>
+                            <div class="metric-value" id="leadsDiariosCalculados">0</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-row-full">
+                        <div class="metric-item">
+                            <div class="metric-label">💰 INVESTIMENTO DIÁRIO NECESSÁRIO PARA ENTREGAR LEADS</div>
+                            <div class="metric-value" id="investimentoDiarioNecessario">R$ 0,00</div>
+                        </div>
+                    </div>
+
+                    <div id="leadsAlertBox"></div>
+                </div>
+
+                <div class="analytics-card">
+                    <h4>🗓️ META DE AGENDAMENTOS/MÊS</h4>
+                    
+                    <div class="metric-row">
+                        <div class="metric-item">
+                            <div class="metric-label">TAXA DE CONVERSÃO</div>
+                            <div class="metric-value" id="taxaConversaoDisplay">0%</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">META AGENDAMENTOS/MÊS</div>
+                            <div class="metric-value" id="metaAgendamentoMes">0</div>
+                        </div>
+                    </div>
+
+                    <div id="agendamentoAlertBox"></div>
+
+                    <div class="conversion-insight" id="conversionInsight">
+                        <h4>🎯 INSIGHTS SOBRE CONVERSÃO</h4>
+                        <ul id="conversionPoints">
+                            <li>Preencha o formulário para análise</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="recommendations">
+                    <h4>💡 RECOMENDAÇÕES - ANALYTICS</h4>
+                    <ul id="recommendationsAnalytics">
+                        <li>Preencha o formulário e clique em CALCULAR TUDO</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ABA 3: PROJEÇÕES -->
+            <div id="abaProjecoes" class="tab-content">
+                <div id="projectionsContainer">
+                    <p style="color: #b0b0b0; text-align: center; padding: 40px;">Preencha o formulário e clique em CALCULAR TUDO para visualizar projeções...</p>
+                </div>
+            </div>
+
+            <!-- ABA 4: PONTUAÇÃO DE CONTEÚDO -->
+            <div id="abaScore" class="tab-content">
+                <div class="score-card">
+                    <div style="color: #00D9FF; font-size: 0.95em; margin-bottom: 10px;">PONTUAÇÃO GERAL DE CONTEÚDO</div>
+                    <div class="score-value" id="scoreTotal">0/100</div>
+                    <div class="score-label" id="scoreInterpretacao">Preencha o formulário para calcular</div>
+                </div>
+
+                <div id="scoreDetailsContainer"></div>
+
+                <div class="social-media-box" id="socialMediaBox">
+                    <h4>👥 RECOMENDAÇÃO: CONTRATAR TIME DE SOCIAL MEDIA</h4>
+                    <p style="margin-bottom: 15px; font-size: 0.95em;">Com base na análise de conteúdo, recomendamos:</p>
+                    <ul id="socialMediaRecomendacoes">
+                        <li>Preencha o formulário para receber recomendações</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ABA 5: CALENDÁRIO DE PAGAMENTOS -->
+            <div id="abaCalendario" class="tab-content">
+                <div class="payment-schedule">
+                    <h4>📅 CALENDÁRIO DE PAGAMENTOS - TRÁFEGO PAGO</h4>
+                    <p style="margin-bottom: 15px; color: #b0b0b0; font-size: 0.9em;">Distribuição do investimento em tráfego pago conforme tomadas:</p>
+                    <div id="paymentScheduleContainer">
+                        <p style="color: #b0b0b0; text-align: center; padding: 20px;">Preencha o formulário para gerar calendário...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 6: CONTEXTO CULTURAL -->
+            <div id="abaCultural" class="tab-content">
+                <div class="cultural-box">
+                    <h4>🌍 CONTEXTO CULTURAL E MERCADO - GUIA PARA CRIAÇÃO DE MATERIAIS</h4>
+                    <div id="culturalInsightsContainer">
+                        <p style="color: #b0b0b0; text-align: center; padding: 20px;">Preencha o formulário para visualizar insights...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTÕES -->
+        <div class="button-section">
+            <button class="btn btn-primary" onclick="calcularRisco()">🔄 CALCULAR TUDO</button>
+            <button class="btn btn-primary" onclick="copiarDados()">📋 COPIAR TUDO</button>
+            <button class="btn btn-secondary" onclick="limparFormulario()">🗑️ LIMPAR</button>
+        </div>
+
+        <!-- RESUMO E EXPORTAÇÃO -->
+        <div class="summary-section">
+            <h2>📊 RESUMO PARA EXPORTAÇÃO</h2>
+            <p style="color: #b0b0b0; margin-bottom: 15px;">Clique em "COPIAR TUDO" para copiar todos os dados formatados para disparar nos setores:</p>
+            <div class="summary-content" id="summaryContent">
+Preencha o formulário e clique em "CALCULAR TUDO" para gerar o resumo completo.
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="copiarDados()">📋 COPIAR TODOS OS DADOS</button>
+        </div>
+    </div>
+
+    <div class="copy-notification" id="notification"></div>
+
+    <script>
+        function formatarMoeda(valor) {
+            if (isNaN(valor)) valor = 0;
+            return 'R$ ' + parseFloat(valor).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function formatarData(data) {
+            const d = new Date(data);
+            const dia = String(d.getDate()).padStart(2, '0');
+            const mes = String(d.getMonth() + 1).padStart(2, '0');
+            const ano = d.getFullYear();
+            return `${dia}/${mes}/${ano}`;
+        }
+
+        function adicionarDias(data, dias) {
+            const result = new Date(data);
+            result.setDate(result.getDate() + dias);
+            return result;
+        }
+
+        function ativarAba(abaId, event) {
+            event.preventDefault();
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(abaId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function validarFormulario() {
+            const erros = [];
+
+            const nomeCliente = document.getElementById('nomeCliente').value.trim();
+            const nomeResponsavel = document.getElementById('nomeResponsavel').value.trim();
+            const nomeFinanceiro = document.getElementById('nomeFinanceiro').value.trim();
+            const cidade = document.getElementById('cidade').value.trim();
+            const dataHoje = document.getElementById('dataHoje').value.trim();
+            const quantidadeTomadas = parseFloat(document.getElementById('quantidadeTomadas').value) || 0;
+
+            const investimentoMeta = parseFloat(document.getElementById('investimentoMeta').value) || 0;
+            const investimentoGoogle = parseFloat(document.getElementById('investimentoGoogle').value) || 0;
+            const investimentoTikTok = parseFloat(document.getElementById('investimentoTikTok').value) || 0;
+            const metaFaturamento = parseFloat(document.getElementById('metaFaturamento').value) || 0;
+            const ticketMedio = parseFloat(document.getElementById('ticketMedio').value) || 0;
+            const cplEsperado = parseFloat(document.getElementById('cplEsperado').value) || 0;
+            const leadsDiarios = parseFloat(document.getElementById('leadsDiarios').value) || 0;
+            const taxaConversao = parseFloat(document.getElementById('taxaConversao').value) || 0;
+            const metodoPagamento = document.getElementById('metodoPagamento').value.trim();
+            const procedimentosHighTicket = document.getElementById('procedimentosHighTicket').value.trim();
+            const procedimentosMedioTicket = document.getElementById('procedimentosMedioTicket').value.trim();
+            const cro = document.getElementById('cro').value.trim();
+            const temDriver = document.getElementById('temDriver').value.trim();
+            const usarMateriais = document.getElementById('usarMateriais').value.trim();
+            const frequenciaVideos = document.getElementById('frequenciaVideos').value.trim();
+            const frequenciaStorys = document.getElementById('frequenciaStorys').value.trim();
+            const equipamentosConteudo = document.getElementById('equipamentosConteudo').value.trim();
+            const fotoDoutores = document.getElementById('fotoDoutores').value.trim();
+            const fotoClinicaFora = document.getElementById('fotoClinicaFora').value.trim();
+            const numeroWhatsapp = document.getElementById('numeroWhatsapp').value.trim();
+            const numeroTelefone = document.getElementById('numeroTelefone').value.trim();
+            const culturaPontoDominante = document.getElementById('culturaPontoDominante').value.trim();
+            const mercadoCaracteristicas = document.getElementById('mercadoCaracteristicas').value.trim();
+            const comunicacaoRegiao = document.getElementById('comunicacaoRegiao').value.trim();
+
+            if (!nomeCliente) erros.push('Nome do Cliente é obrigatório');
+            if (!nomeResponsavel) erros.push('Nome do Responsável é obrigatório');
+            if (!nomeFinanceiro) erros.push('Nome do Responsável Financeiro é obrigatório');
+            if (!cidade) erros.push('Cidade Principal é obrigatória');
+            if (!dataHoje) erros.push('Data de Hoje é obrigatória');
+            if (quantidadeTomadas <= 0) erros.push('Quantidade de tomadas deve ser maior que 0');
+            
+            if (investimentoMeta <= 0) erros.push('Investimento Meta Ads deve ser maior que 0');
+            if (investimentoGoogle <= 0) erros.push('Investimento Google Ads deve ser maior que 0');
+            if (investimentoTikTok <= 0) erros.push('Investimento TikTok Ads deve ser maior que 0');
+            if (metaFaturamento <= 0) erros.push('Meta de Faturamento deve ser maior que 0');
+            if (ticketMedio <= 0) erros.push('Ticket Médio deve ser maior que 0');
+            if (cplEsperado <= 0) erros.push('CPL Esperado deve ser maior que 0');
+            if (leadsDiarios <= 0) erros.push('Leads/dia esperados deve ser maior que 0');
+            if (taxaConversao < 0 || taxaConversao > 10) erros.push('Taxa de Conversão deve estar entre 0 e 10 (de cada 10 leads)');
+            
+            if (!metodoPagamento) erros.push('Método de Pagamento é obrigatório');
+            if (!procedimentosHighTicket) erros.push('Procedimentos HIGH TICKET é obrigatório');
+            if (!procedimentosMedioTicket) erros.push('Procedimentos MÉDIO TICKET é obrigatório');
+            if (!cro) erros.push('CRO é obrigatório');
+            if (!temDriver) erros.push('Informação sobre driver com materiais é obrigatória');
+            if (!usarMateriais) erros.push('Escolha sobre materiais é obrigatória');
+            if (!frequenciaVideos) erros.push('Frequência de vídeos é obrigatória');
+            if (!frequenciaStorys) erros.push('Frequência de stories é obrigatória');
+            if (!equipamentosConteudo) erros.push('Informação sobre equipamentos é obrigatória');
+            if (!fotoDoutores) erros.push('Informação sobre fotos dos doutores é obrigatória');
+            if (!fotoClinicaFora) erros.push('Informação sobre foto da clínica é obrigatória');
+            if (!numeroWhatsapp) erros.push('Número de WhatsApp é obrigatório');
+            if (!numeroTelefone) erros.push('Número de telefone fixo é obrigatório');
+            if (!culturaPontoDominante) erros.push('Contexto cultural é obrigatório');
+            if (!mercadoCaracteristicas) erros.push('Características do mercado é obrigatório');
+            if (!comunicacaoRegiao) erros.push('Estratégia de comunicação é obrigatória');
+
+            return erros;
+        }
+
+        function mostrarErros(erros) {
+            const container = document.getElementById('erroContainer');
+            
+            if (erros.length === 0) {
+                container.innerHTML = '';
+                return false;
+            }
+
+            let html = `<div class="error-box">
+                <h3>❌ ERROS ENCONTRADOS - Preencha corretamente antes de calcular:</h3>
+                <ul class="error-list">`;
+            
+            erros.forEach(erro => {
+                html += `<li>${erro}</li>`;
+            });
+            
+            html += `</ul></div>`;
+            container.innerHTML = html;
+            container.scrollIntoView({ behavior: 'smooth' });
+            return true;
+        }
+
+        function calcularScore() {
+            const frequenciaVideos = document.getElementById('frequenciaVideos').value || '';
+            const frequenciaStorys = document.getElementById('frequenciaStorys').value || '';
+            const equipamentosConteudo = document.getElementById('equipamentosConteudo').value || '';
+
+            let score = 0;
+            let detalhes = '';
+
+            if (frequenciaVideos === 'Não grava') {
+                score += 0;
+                detalhes += '❌ Vídeos: 0/40 - Não está gerando vídeos<br>';
+            } else if (frequenciaVideos === '1 vídeo por semana') {
+                score += 15;
+                detalhes += '⚠️ Vídeos: 15/40 - Produção mínima<br>';
+            } else if (frequenciaVideos === '2 vídeos por semana') {
+                score += 25;
+                detalhes += '✓ Vídeos: 25/40 - Produção moderada<br>';
+            } else if (frequenciaVideos === '3 ou mais vídeos por semana') {
+                score += 40;
+                detalhes += '✅ Vídeos: 40/40 - Produção excelente<br>';
+            }
+
+            if (frequenciaStorys === 'Não grava') {
+                score += 0;
+                detalhes += '❌ Stories: 0/30 - Não está gerando stories<br>';
+            } else if (frequenciaStorys === '1 story por semana') {
+                score += 10;
+                detalhes += '⚠️ Stories: 10/30 - Produção mínima<br>';
+            } else if (frequenciaStorys === '2 stories por semana') {
+                score += 20;
+                detalhes += '✓ Stories: 20/30 - Produção moderada<br>';
+            } else if (frequenciaStorys === '3 ou mais stories por semana') {
+                score += 30;
+                detalhes += '✅ Stories: 30/30 - Produção excelente<br>';
+            }
+
+            if (equipamentosConteudo === 'Não, precisa investir') {
+                score += 5;
+                detalhes += '❌ Equipamentos: 5/30 - Precisa investir urgentemente<br>';
+            } else if (equipamentosConteudo === 'Parcialmente, faltam alguns') {
+                score += 15;
+                detalhes += '⚠️ Equipamentos: 15/30 - Parcialmente equipada<br>';
+            } else if (equipamentosConteudo === 'Sim, está bem equipada') {
+                score += 25;
+                detalhes += '✓ Equipamentos: 25/30 - Bem equipada<br>';
+            } else if (equipamentosConteudo === 'Excelente, pronto para gravar') {
+                score += 30;
+                detalhes += '✅ Equipamentos: 30/30 - Estúdio profissional<br>';
+            }
+
+            return { score, detalhes };
+        }
+
+        function gerarRecomendacoesScore(score) {
+            let recomendacoes = '';
+            let urgencia = '';
+
+            if (score < 30) {
+                urgencia = '🚨 CRÍTICO - Ação imediata necessária!';
+                recomendacoes += '<li><strong>Contratar Time de Social Media COMPLETO</strong> - Roteirista, Fotógrafo/Videógrafo e Editor</li>';
+                recomendacoes += '<li>Implementar sistema de produção de conteúdo profissional</li>';
+                recomendacoes += '<li>Investir em equipamentos básicos (câmera, iluminação, microfone)</li>';
+                recomendacoes += '<li>Criar calendário mensal de conteúdo</li>';
+                recomendacoes += '<li><strong>Importância:</strong> 80% das decisões de compra em clínicas dentárias são influenciadas por conteúdo visual de qualidade</li>';
+            } else if (score < 60) {
+                urgencia = '⚠️ IMPORTANTE - Melhorias necessárias';
+                recomendacoes += '<li><strong>Contratar Social Media Especializado</strong> - Pelo menos 1 profissional para planejamento e edição</li>';
+                recomendacoes += '<li>Aumentar frequência de publicações para 3+ conteúdos/semana</li>';
+                recomendacoes += '<li>Investir em alguns equipamentos profissionais</li>';
+                recomendacoes += '<li>Treinar equipe interna para gravações básicas</li>';
+                recomendacoes += '<li><strong>Importância:</strong> Conteúdo consistente aumenta o engajamento em 5x e o CTR em 40%</li>';
+            } else if (score < 85) {
+                urgencia = '✓ BOM - Manutenção necessária';
+                recomendacoes += '<li><strong>Manter Time de Social Media</strong> - Profissional para estratégia e otimização</li>';
+                recomendacoes += '<li>Otimizar qualidade do conteúdo existente</li>';
+                recomendacoes += '<li>Expandir formatos de conteúdo</li>';
+                recomendacoes += '<li>Implementar sistema de analytics e mensuração</li>';
+                recomendacoes += '<li><strong>Importância:</strong> Clínicas com conteúdo regular crescem 3x mais rápido em visibilidade</li>';
+            } else {
+                urgencia = '✅ EXCELENTE - Continuar mantendo';
+                recomendacoes += '<li><strong>Social Media Manager</strong> - Apenas para monitoramento e otimização</li>';
+                recomendacoes += '<li>Focar em inovação e novos formatos</li>';
+                recomendacoes += '<li>Expandir para outras plataformas (TikTok, YouTube Shorts)</li>';
+                recomendacoes += '<li>Criar campanha de branding consolidado</li>';
+                recomendacoes += '<li><strong>Importância:</strong> Clínicas com presença forte em redes crescem 5-7x mais rápido que concorrentes</li>';
+            }
+
+            return { urgencia, recomendacoes };
+        }
+
+        function gerarInsightsConversao(taxaConversao, leadsDiarios) {
+            const pontos = [];
+
+            if (taxaConversao <= 2) {
+                pontos.push('🎯 <strong>Taxa BAIXA:</strong> De 10 leads, apenas ' + (taxaConversao * 10).toFixed(0) + '% viram agendamentos');
+                pontos.push('💡 <strong>Foco Estratégico (Agência + Clínica):</strong> Melhorar qualificação do lead na chegada. Nosso trabalho é trazer leads pertinentes, e juntos devemos:');
+                pontos.push('📞 Implementar script padronizado de atendimento comercial');
+                pontos.push('✉️ Criar fluxo de WhatsApp automático com gatilhos de resposta rápida');
+                pontos.push('🎓 Treinar receptora com técnicas de pré-qualificação');
+                pontos.push('📊 Fazer testes com diferentes horários de contato');
+                pontos.push('🔄 Revisar qualidade dos leads gerados com a agência (pode não ser problema de abordagem)');
+            } else if (taxaConversao <= 4) {
+                pontos.push('⚠️ <strong>Taxa MODERADA:</strong> De 10 leads, ' + (taxaConversao * 10).toFixed(0) + '% viram agendamentos');
+                pontos.push('💡 <strong>Foco Estratégico (Agência + Clínica):</strong> Bom nível, mas há espaço para otimização. Nosso trabalho conjunto:');
+                pontos.push('📞 Avaliar tempo de resposta aos leads (meta: <5min)');
+                pontos.push('💬 Criar conteúdo educativo para capturar objeções comuns no WhatsApp');
+                pontos.push('🎯 Segmentar leads por tipo de procedimento para abordagem mais precisa');
+                pontos.push('📈 Implementar métrica de "lead scoring" para priorizar conversíveis');
+                pontos.push('🤝 Reuniões mensais Agência + Clínica para analisar padrões de conversão');
+            } else if (taxaConversao <= 6) {
+                pontos.push('✅ <strong>Taxa BOA:</strong> De 10 leads, ' + (taxaConversao * 10).toFixed(0) + '% viram agendamentos');
+                pontos.push('💡 <strong>Foco Estratégico (Agência + Clínica):</strong> Excelente performance! Foco em escalar:');
+                pontos.push('🎬 Aumentar volume de leads enquanto mantemos qualidade');
+                pontos.push('🔍 Analisar quais fontes trazem os melhores leads (Meta vs Google vs TikTok)');
+                pontos.push('📊 Testar públicos diferenciados para expandir conversão');
+                pontos.push('🏆 Documentar o processo de venda que funciona');
+                pontos.push('🚀 Preparar time comercial para aumentar volume');
+            } else {
+                pontos.push('🌟 <strong>Taxa EXCELENTE:</strong> De 10 leads, ' + (taxaConversao * 10).toFixed(0) + '% viram agendamentos');
+                pontos.push('💡 <strong>Foco Estratégico (Agência + Clínica):</strong> Parabéns! Você tem um sistema funcionando perfeitamente. Trabalho agora é:');
+                pontos.push('🔄 Replicar este modelo em outras clínicas/especialidades');
+                pontos.push('💰 Aumentar investimento progressivamente para maximizar leads');
+                pontos.push('📈 Expandir para outros canais mantendo a taxa');
+                pontos.push('🎓 Compartilhar o processo com outras áreas do negócio');
+                pontos.push('🏆 Consolidar como case de sucesso');
+            }
+
+            return pontos;
+        }
+
+        function gerarInfosDoutores(fotoDoutores, fotoClinicaFora) {
+            let status = [];
+
+            if (fotoDoutores === 'Sim, completo') {
+                status.push('✅ <strong>Fotos dos Doutores:</strong> Completo (fotos, nomes e CRO prontos)');
+            } else if (fotoDoutores === 'Parcial') {
+                status.push('⚠️ <strong>Fotos dos Doutores:</strong> Parcial - Faltam alguns dados');
+            } else if (fotoDoutores === 'Não') {
+                status.push('❌ <strong>Fotos dos Doutores:</strong> Não possui - AÇÃO NECESSÁRIA');
+            }
+
+            if (fotoClinicaFora === 'Sim, profissional') {
+                status.push('✅ <strong>Foto da Clínica:</strong> Profissional e pronta');
+            } else if (fotoClinicaFora === 'Sim, mas precisa melhorar') {
+                status.push('⚠️ <strong>Foto da Clínica:</strong> Existe mas precisa de melhorias');
+            } else if (fotoClinicaFora === 'Não') {
+                status.push('❌ <strong>Foto da Clínica:</strong> Não possui - AÇÃO NECESSÁRIA');
+            }
+
+            return status;
+        }
+
+        function gerarContextoCultural(culturaPontoDominante, mercadoCaracteristicas, comunicacaoRegiao) {
+            let html = `
+            <div class="cultural-insights">
+                <h5>🌍 CONTEXTO CULTURAL - IDENTIDADE DA REGIÃO</h5>
+                <p><strong>Ponto Dominante:</strong></p>
+                <p>${culturaPontoDominante.replace(/\n/g, '<br>')}</p>
+            </div>
+
+            <div class="cultural-insights">
+                <h5>📊 ANÁLISE DO MERCADO LOCAL</h5>
+                <p><strong>Características e Concorrência:</strong></p>
+                <p>${mercadoCaracteristicas.replace(/\n/g, '<br>')}</p>
+            </div>
+
+            <div class="cultural-insights">
+                <h5>💬 ESTRATÉGIA DE COMUNICAÇÃO</h5>
+                <p><strong>Como Falar com o Pessoal da Região:</strong></p>
+                <p>${comunicacaoRegiao.replace(/\n/g, '<br>')}</p>
+            </div>
+
+            <div class="alert-box alert-info">
+                <strong>💡 GUIA PARA CRIAÇÃO DE MATERIAIS:</strong>
+                <ul style="margin-top: 10px; margin-left: 20px;">
+                    <li><strong>Tone of Voice:</strong> Adapte a linguagem ao contexto cultural. Use termos que ressoam com a região.</li>
+                    <li><strong>Visual:</strong> Use cores, imagens e estilos que refletem a cultura local.</li>
+                    <li><strong>Canais:</strong> Priorize as plataformas preferidas dessa população.</li>
+                    <li><strong>Posicionamento:</strong> Diferencie-se da concorrência explorando gaps de mercado identificados.</li>
+                    <li><strong>Mensagem:</strong> Foque nos valores e necessidades identificadas na comunidade.</li>
+                </ul>
+            </div>
+            `;
+
+            return html;
+        }
+
+        function calcularRisco() {
+            const erros = validarFormulario();
+            if (erros.length > 0) {
+                mostrarErros(erros);
+                return;
+            }
+
+            document.getElementById('erroContainer').innerHTML = '';
+
+            const investimentoMeta = parseFloat(document.getElementById('investimentoMeta').value) || 0;
+            const investimentoGoogle = parseFloat(document.getElementById('investimentoGoogle').value) || 0;
+            const investimentoTikTok = parseFloat(document.getElementById('investimentoTikTok').value) || 0;
+            const metaFaturamento = parseFloat(document.getElementById('metaFaturamento').value) || 0;
+            const ticketMedio = parseFloat(document.getElementById('ticketMedio').value) || 0;
+            const cplEsperado = parseFloat(document.getElementById('cplEsperado').value) || 0;
+            const leadsDiarios = parseFloat(document.getElementById('leadsDiarios').value) || 0;
+            const taxaConversaoDe10 = parseFloat(document.getElementById('taxaConversao').value) || 0;
+            const taxaConversao = (taxaConversaoDe10 / 10) * 100;
+            const dataHoje = document.getElementById('dataHoje').value;
+            const quantidadeTomadas = parseInt(document.getElementById('quantidadeTomadas').value) || 1;
+            const fotoDoutores = document.getElementById('fotoDoutores').value || '';
+            const fotoClinicaFora = document.getElementById('fotoClinicaFora').value || '';
+            const numeroWhatsapp = document.getElementById('numeroWhatsapp').value || '';
+            const numeroTelefone = document.getElementById('numeroTelefone').value || '';
+            const culturaPontoDominante = document.getElementById('culturaPontoDominante').value || '';
+            const mercadoCaracteristicas = document.getElementById('mercadoCaracteristicas').value || '';
+            const comunicacaoRegiao = document.getElementById('comunicacaoRegiao').value || '';
+
+            const investimentoTotal = investimentoMeta + investimentoGoogle + investimentoTikTok;
+
+            // ===== ABA 1: RISCO =====
+            document.getElementById('investimentoTotal').textContent = formatarMoeda(investimentoTotal);
+            document.getElementById('metaFaturamentoDisplay').textContent = formatarMoeda(metaFaturamento);
+            document.getElementById('ticketMedioDisplay').textContent = formatarMoeda(ticketMedio);
+
+            document.getElementById('displayMeta').textContent = formatarMoeda(investimentoMeta);
+            document.getElementById('displayGoogle').textContent = formatarMoeda(investimentoGoogle);
+            document.getElementById('displayTikTok').textContent = formatarMoeda(investimentoTikTok);
+
+            const infosDoutores = gerarInfosDoutores(fotoDoutores, fotoClinicaFora);
+            let doctorsHTML = '';
+            infosDoutores.forEach(info => {
+                doctorsHTML += `<li>${info}</li>`;
+            });
+            document.getElementById('doctorsInfoList').innerHTML = doctorsHTML;
+
+            const percentualRisco = ((investimentoTotal / metaFaturamento) * 100).toFixed(2);
+            document.getElementById('percentualInvestimento').textContent = percentualRisco + '%';
+
+            let riskLevel = 'BAIXO';
+            let riskClass = 'risk-low';
+
+            if (percentualRisco > 35) {
+                riskLevel = 'ALTO';
+                riskClass = 'risk-high';
+            } else if (percentualRisco > 15) {
+                riskLevel = 'MÉDIO';
+                riskClass = 'risk-medium';
+            }
+
+            const clientesNecessarios = Math.ceil(metaFaturamento / ticketMedio);
+            document.getElementById('clientesNecessarios').textContent = clientesNecessarios;
+
+            document.getElementById('riskLevel').textContent = riskLevel;
+            document.getElementById('riskLevel').className = 'risk-level ' + riskClass;
+            document.getElementById('riskPercentage').textContent = percentualRisco + '% do faturamento em investimento';
+
+            const listaRisco = document.getElementById('recommendationsList');
+            listaRisco.innerHTML = '';
+            
+            if (percentualRisco <= 15) {
+                listaRisco.innerHTML += '<li>✅ Investimento saudável - proporção excelente para retorno</li>';
+            } else if (percentualRisco <= 35) {
+                listaRisco.innerHTML += '<li>⚠️ Investimento moderado - monitorar ROI de perto</li>';
+                listaRisco.innerHTML += '<li>💡 Considere otimizar as campanhas para melhorar conversão</li>';
+            } else {
+                listaRisco.innerHTML += '<li>🚨 Investimento alto - risco significativo</li>';
+                listaRisco.innerHTML += '<li>💡 Recomenda-se aumentar a meta de faturamento ou reduzir investimento</li>';
+            }
+            
+            listaRisco.innerHTML += '<li>👥 Será necessário converter <strong>' + clientesNecessarios + ' clientes</strong> para atingir meta</li>';
+            const custoPorCliente = investimentoTotal / clientesNecessarios;
+            listaRisco.innerHTML += '<li>💰 Custo estimado por cliente: ' + formatarMoeda(custoPorCliente) + '</li>';
+
+            // ===== ABA 2: ANALYTICS =====
+            const leadsMonth = Math.floor(investimentoTotal / cplEsperado);
+            const cplCalculado = leadsMonth > 0 ? investimentoTotal / leadsMonth : 0;
+
+            document.getElementById('cplEsperadoDisplay').textContent = formatarMoeda(cplEsperado);
+            document.getElementById('cplCalculado').textContent = formatarMoeda(cplCalculado);
+
+            let cplAlert = '';
+            const difPercentCPL = ((cplCalculado - cplEsperado) / cplEsperado * 100).toFixed(1);
+            
+            if (Math.abs(difPercentCPL) <= 10) {
+                cplAlert = `<div class="alert-box alert-success">✅ CPL dentro do esperado! Diferença: ${difPercentCPL}%</div>`;
+            } else if (difPercentCPL <= 30) {
+                cplAlert = `<div class="alert-box alert-warning">⚠️ CPL ${difPercentCPL}% acima. Considere otimizar.</div>`;
+            } else {
+                cplAlert = `<div class="alert-box alert-danger">🚨 CPL ${difPercentCPL}% acima! Aumento necessário.</div>`;
+            }
+            document.getElementById('cplAlertBox').innerHTML = cplAlert;
+
+            const leadsDiariosPossiveis = Math.floor(leadsMonth / 30);
+            document.getElementById('leadsDiariosEsperadosDisplay').textContent = leadsDiarios;
+            document.getElementById('leadsDiariosCalculados').textContent = leadsDiariosPossiveis;
+
+            const investimentoDiarioNecessario = leadsDiarios * cplEsperado;
+            document.getElementById('investimentoDiarioNecessario').textContent = formatarMoeda(investimentoDiarioNecessario);
+
+            let leadsAlert = '';
+            const investimentoDiarioAtual = investimentoTotal / 30;
+            const diferenca = investimentoDiarioNecessario - investimentoDiarioAtual;
+
+            if (investimentoDiarioAtual >= investimentoDiarioNecessario * 0.9) {
+                leadsAlert = `<div class="alert-box alert-success">✅ Investimento diário SUFICIENTE para ${leadsDiarios} leads/dia!</div>`;
+            } else if (diferenca > 0) {
+                leadsAlert = `<div class="alert-box alert-warning">⚠️ Investimento diário faltando: ${formatarMoeda(diferenca)} (precisamos de ${formatarMoeda(investimentoDiarioNecessario)}/dia)</div>`;
+            } else {
+                leadsAlert = `<div class="alert-box alert-danger">🚨 Crítico! Aumentar investimento em ${formatarMoeda(Math.abs(diferenca))}/dia para atingir meta!</div>`;
+            }
+            document.getElementById('leadsAlertBox').innerHTML = leadsAlert;
+
+            const agendamentosProjetados = Math.floor(leadsDiariosPossiveis * 30 * (taxaConversao / 100));
+            const metaAgendamentosMes = Math.ceil(metaFaturamento / ticketMedio);
+
+            document.getElementById('taxaConversaoDisplay').textContent = taxaConversaoDe10.toFixed(1) + ' de cada 10 leads (' + taxaConversao.toFixed(1) + '%)';
+            document.getElementById('metaAgendamentoMes').textContent = metaAgendamentosMes;
+
+            let agendamentoAlert = '';
+            
+            if (agendamentosProjetados >= metaAgendamentosMes * 0.95) {
+                agendamentoAlert = `<div class="alert-box alert-success">✅ Meta será ATINGIDA! ${agendamentosProjetados} agendamentos projetados</div>`;
+            } else if (agendamentosProjetados >= metaAgendamentosMes * 0.70) {
+                const faltando = metaAgendamentosMes - agendamentosProjetados;
+                agendamentoAlert = `<div class="alert-box alert-warning">⚠️ Faltam ${faltando} agendamentos para atingir meta</div>`;
+            } else {
+                const faltando = metaAgendamentosMes - agendamentosProjetados;
+                agendamentoAlert = `<div class="alert-box alert-danger">🚨 Crítico! Faltam ${faltando} agendamentos para meta!</div>`;
+            }
+            document.getElementById('agendamentoAlertBox').innerHTML = agendamentoAlert;
+
+            const pontosCom = gerarInsightsConversao(taxaConversaoDe10, leadsDiarios);
+            let insightHTML = '';
+            pontosCom.forEach(ponto => {
+                insightHTML += `<li>${ponto}</li>`;
+            });
+            document.getElementById('conversionPoints').innerHTML = insightHTML;
+
+            const listaAnalytics = document.getElementById('recommendationsAnalytics');
+            listaAnalytics.innerHTML = '';
+
+            if (Math.abs(difPercentCPL) <= 10) {
+                listaAnalytics.innerHTML += '<li>✅ CPL dentro da expectativa</li>';
+            } else {
+                listaAnalytics.innerHTML += '<li>🔧 Revisar targeting e criativos</li>';
+            }
+
+            if (investimentoDiarioAtual >= investimentoDiarioNecessario * 0.9) {
+                listaAnalytics.innerHTML += '<li>✅ Investimento diário está adequado para leads esperados</li>';
+            } else {
+                listaAnalytics.innerHTML += '<li>⚠️ Aumentar investimento diário para atingir meta de leads</li>';
+            }
+
+            listaAnalytics.innerHTML += '<li>📈 Monitorar CAC (Custo de Aquisição) diariamente</li>';
+            listaAnalytics.innerHTML += '<li>🎯 Testar diferentes públicos para conversão</li>';
+
+            // ===== ABA 3: PROJEÇÕES =====
+            const clientesAlvo = Math.ceil(metaFaturamento / ticketMedio);
+            const leadsNecessarios = Math.ceil(clientesAlvo / (taxaConversao / 100));
+            const investimentoNecessario = leadsNecessarios * cplEsperado;
+            const diferenca2 = investimentoNecessario - investimentoTotal;
+
+            let projecaoHTML = `
+            <div class="projection-box">
+                <h4>📊 ANÁLISE DE VIABILIDADE</h4>
+                <div class="metric-row">
+                    <div class="metric-item">
+                        <div class="metric-label">META: AGENDAMENTOS/MÊS</div>
+                        <div class="metric-value">${metaAgendamentosMes}</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-label">PROJETADO: AGENDAMENTOS/MÊS</div>
+                        <div class="metric-value">${agendamentosProjetados}</div>
+                    </div>
+                </div>
+            `;
+
+            if (agendamentosProjetados >= metaAgendamentosMes * 0.95) {
+                projecaoHTML += `<div class="alert-box alert-success">
+                    ✅ META VIÁVEL! O investimento de ${formatarMoeda(investimentoTotal)} permite atingir a meta
+                </div>`;
+            } else {
+                const agendamentosAdicionais = metaAgendamentosMes - agendamentosProjetados;
+                const investimentoAdicional = agendamentosAdicionais * (investimentoTotal / agendamentosProjetados);
+                projecaoHTML += `<div class="alert-box alert-warning">
+                    ⚠️ Aumentar investimento em ${formatarMoeda(investimentoAdicional)} para atingir ${agendamentosAdicionais} agendamentos adicionais
+                </div>`;
+            }
+
+            projecaoHTML += '</div>';
+
+            document.getElementById('projectionsContainer').innerHTML = projecaoHTML;
+
+            // ===== ABA 4: SCORE DE CONTEÚDO =====
+            const scoreData = calcularScore();
+            const scoreRecomendacoes = gerarRecomendacoesScore(scoreData.score);
+
+            document.getElementById('scoreTotal').textContent = `${scoreData.score}/100`;
+            
+            let interpretacao = '';
+            if (scoreData.score < 30) interpretacao = 'CRÍTICO - Ação imediata necessária';
+            else if (scoreData.score < 60) interpretacao = 'PRECISA DE MELHORIAS';
+            else if (scoreData.score < 85) interpretacao = 'BOM - Manutenção necessária';
+            else interpretacao = 'EXCELENTE - Parabéns!';
+
+            document.getElementById('scoreInterpretacao').textContent = interpretacao;
+
+            let scoreDetailsHTML = `
+            <div class="analytics-card">
+                <h4>📊 Detalhamento da Pontuação</h4>
+                <div style="color: #e0e0e0; font-size: 0.95em; line-height: 2;">
+                    ${scoreData.detalhes}
+                </div>
+            </div>`;
+
+            document.getElementById('scoreDetailsContainer').innerHTML = scoreDetailsHTML;
+
+            let socialMediaHTML = `<h4>${scoreRecomendacoes.urgencia}</h4><ul>${scoreRecomendacoes.recomendacoes}</ul>`;
+            document.getElementById('socialMediaBox').innerHTML = `${socialMediaHTML}`;
+
+            // ===== ABA 5: CALENDÁRIO DE PAGAMENTOS =====
+            gerarCalendarioPagamentos(investimentoTotal, investimentoMeta, investimentoGoogle, investimentoTikTok, quantidadeTomadas, dataHoje);
+
+            // ===== ABA 6: CONTEXTO CULTURAL =====
+            const culturalInsights = gerarContextoCultural(culturaPontoDominante, mercadoCaracteristicas, comunicacaoRegiao);
+            document.getElementById('culturalInsightsContainer').innerHTML = culturalInsights;
+
+            // Gerar Resumo Completo
+            gerarResumo(investimentoTotal, investimentoMeta, investimentoGoogle, investimentoTikTok, percentualRisco, leadsDiariosPossiveis, metaAgendamentosMes, agendamentosProjetados, cplCalculado, cplEsperado, investimentoDiarioNecessario, dataHoje, scoreData.score, quantidadeTomadas, taxaConversaoDe10, fotoDoutores, fotoClinicaFora, numeroWhatsapp, numeroTelefone, culturaPontoDominante, mercadoCaracteristicas, comunicacaoRegiao);
+
+            mostrarNotificacao('✅ Cálculos realizados com sucesso!');
+        }
+
+        function gerarCalendarioPagamentos(investimentoTotal, investimentoMeta, investimentoGoogle, investimentoTikTok, quantidadeTomadas, dataHoje) {
+            const valorParcela = investimentoTotal / quantidadeTomadas;
+            const diasEntreParcelas = Math.floor(30 / quantidadeTomadas);
+            
+            const percentMeta = investimentoMeta / investimentoTotal;
+            const percentGoogle = investimentoGoogle / investimentoTotal;
+            const percentTikTok = investimentoTikTok / investimentoTotal;
+            
+            let html = '';
+            let dataAtual = new Date(dataHoje);
+
+            for (let i = 0; i < quantidadeTomadas; i++) {
+                const novaData = i === 0 ? dataAtual : adicionarDias(new Date(dataHoje), i * diasEntreParcelas);
+                const metaParcela = valorParcela * percentMeta;
+                const googleParcela = valorParcela * percentGoogle;
+                const tiktokParcela = valorParcela * percentTikTok;
+                
+                html += `<div class="payment-item">
+                    <strong>📍 TOMADA ${i + 1}: ${formatarData(novaData)}</strong><br>
+                    Meta: ${formatarMoeda(metaParcela)} | Google: ${formatarMoeda(googleParcela)} | TikTok: ${formatarMoeda(tiktokParcela)}<br>
+                    <strong>Total: ${formatarMoeda(valorParcela)}</strong>
+                </div>`;
+            }
+
+            html += `<div class="alert-box alert-success" style="margin-top: 20px;">
+                ℹ️ Total de Tomadas: ${quantidadeTomadas}<br>
+                Valor por Tomada: ${formatarMoeda(valorParcela)}<br>
+                Investimento Total: ${formatarMoeda(investimentoTotal)}<br>
+                <strong>Distribuição:</strong> Meta ${formatarMoeda(investimentoMeta)} | Google ${formatarMoeda(investimentoGoogle)} | TikTok ${formatarMoeda(investimentoTikTok)}<br>
+                Frequência: A cada ${diasEntreParcelas} dias aproximadamente
+            </div>`;
+
+            document.getElementById('paymentScheduleContainer').innerHTML = html;
+        }
+
+        function gerarResumo(investimentoTotal, investimentoMeta, investimentoGoogle, investimentoTikTok, percentualRisco, leadsDiarios, metaAgendamentosMes, agendamentosProjetados, cplCalculado, cplEsperado, investimentoDiarioNecessario, dataHoje, scoreConteudo, quantidadeTomadas, taxaConversaoDe10, fotoDoutores, fotoClinicaFora, numeroWhatsapp, numeroTelefone, culturaPontoDominante, mercadoCaracteristicas, comunicacaoRegiao) {
+            const nomeCliente = document.getElementById('nomeCliente').value || '-';
+            const nomeResponsavel = document.getElementById('nomeResponsavel').value || '-';
+            const nomeFinanceiro = document.getElementById('nomeFinanceiro').value || '-';
+            const cidade = document.getElementById('cidade').value || '-';
+            const cidadesVizinhas = document.getElementById('cidadesVizinhas').value || '-';
+            const metaFaturamento = parseFloat(document.getElementById('metaFaturamento').value) || 0;
+            const ticketMedio = parseFloat(document.getElementById('ticketMedio').value) || 0;
+            const procedimentosHighTicket = document.getElementById('procedimentosHighTicket').value || '-';
+            const procedimentosMedioTicket = document.getElementById('procedimentosMedioTicket').value || '-';
+            const procedimentosNaoRealizam = document.getElementById('procedimentosNaoRealizam').value || '-';
+            const temDriver = document.getElementById('temDriver').value || '-';
+            const linkDriver = document.getElementById('linkDriver').value || '-';
+            const cro = document.getElementById('cro').value || '-';
+            const metodoPagamento = document.getElementById('metodoPagamento').value || '-';
+            const instagramLogin = document.getElementById('instagramLogin').value || '-';
+            const instagramSenha = document.getElementById('instagramSenha').value || '-';
+            const aniversarioDr = document.getElementById('aniversarioDr').value || '-';
+            const aniversarioClinica = document.getElementById('aniversarioClinica').value || '-';
+            const aniversarioCidade = document.getElementById('aniversarioCidade').value || '-';
+            const usarMateriais = document.getElementById('usarMateriais').value || '-';
+            const cplEsperado2 = parseFloat(document.getElementById('cplEsperado').value) || 0;
+            const leadsDiariosEsperados = parseFloat(document.getElementById('leadsDiarios').value) || 0;
+            const frequenciaVideos = document.getElementById('frequenciaVideos').value || '-';
+            const frequenciaStorys = document.getElementById('frequenciaStorys').value || '-';
+            const equipamentosConteudo = document.getElementById('equipamentosConteudo').value || '-';
+
+            let riskLevel = 'BAIXO';
+            if (percentualRisco > 35) riskLevel = 'ALTO';
+            else if (percentualRisco > 15) riskLevel = 'MÉDIO';
+
+            const dataHojeFormatada = formatarData(new Date(dataHoje));
+            const valorParcela = investimentoTotal / quantidadeTomadas;
+
+            let pagamentosHTML = '';
+            let dataAtual = new Date(dataHoje);
+            const diasEntreParcelas = Math.floor(30 / quantidadeTomadas);
+
+            const percentMeta = investimentoMeta / investimentoTotal;
+            const percentGoogle = investimentoGoogle / investimentoTotal;
+            const percentTikTok = investimentoTikTok / investimentoTotal;
+
+            for (let i = 0; i < quantidadeTomadas; i++) {
+                const novaData = i === 0 ? dataAtual : adicionarDias(new Date(dataHoje), i * diasEntreParcelas);
+                const metaParcela = valorParcela * percentMeta;
+                const googleParcela = valorParcela * percentGoogle;
+                const tiktokParcela = valorParcela * percentTikTok;
+                
+                pagamentosHTML += `Tomada ${i + 1} (${formatarData(novaData)}):\n`;
+                pagamentosHTML += `  - Meta: ${formatarMoeda(metaParcela)}\n`;
+                pagamentosHTML += `  - Google: ${formatarMoeda(googleParcela)}\n`;
+                pagamentosHTML += `  - TikTok: ${formatarMoeda(tiktokParcela)}\n`;
+                pagamentosHTML += `  Total: ${formatarMoeda(valorParcela)}\n\n`;
+            }
+
+            const taxaConversao = (taxaConversaoDe10 / 10) * 100;
+
+            const resumo = `═══════════════════════════════════════════════════════════════
+                    ONBOARDING DE CLIENTE - RELATÓRIO COMPLETO
+═══════════════════════════════════════════════════════════════
+
+📋 DADOS DO CLIENTE
+───────────────────────────────────────────────────────────────
+Nome do Cliente: ${nomeCliente}
+Responsável Principal: ${nomeResponsavel}
+Responsável Financeiro: ${nomeFinanceiro}
+Cidade Principal: ${cidade}
+Cidades Vizinhas: ${cidadesVizinhas}
+
+📞 CONTATOS DA CLÍNICA
+───────────────────────────────────────────────────────────────
+WhatsApp (Captação): ${numeroWhatsapp}
+Telefone Fixo: ${numeroTelefone}
+
+👨‍⚕️ INFORMAÇÕES DOS PROFISSIONAIS
+───────────────────────────────────────────────────────────────
+Fotos dos Doutores (Nome + CRO): ${fotoDoutores}
+Foto da Clínica por Fora: ${fotoClinicaFora}
+
+🌍 CONTEXTO CULTURAL E MERCADO
+───────────────────────────────────────────────────────────────
+PONTO DOMINANTE DA REGIÃO:
+${culturaPontoDominante}
+
+CARACTERÍSTICAS DO MERCADO:
+${mercadoCaracteristicas}
+
+ESTRATÉGIA DE COMUNICAÇÃO:
+${comunicacaoRegiao}
+
+💰 INVESTIMENTOS POR PLATAFORMA
+───────────────────────────────────────────────────────────────
+Meta Ads: ${formatarMoeda(investimentoMeta)}
+Google Ads: ${formatarMoeda(investimentoGoogle)}
+TikTok Ads: ${formatarMoeda(investimentoTikTok)}
+Investimento Total: ${formatarMoeda(investimentoTotal)}
+Investimento Diário Médio: ${formatarMoeda(investimentoTotal / 30)}
+Método de Pagamento: ${metodoPagamento}
+
+🎯 METAS
+───────────────────────────────────────────────────────────────
+Meta de Faturamento: ${formatarMoeda(metaFaturamento)}
+Ticket Médio: ${formatarMoeda(ticketMedio)}
+Meta de Agendamentos/Mês: ${metaAgendamentosMes}
+% Investimento vs Faturamento: ${percentualRisco}%
+
+📊 EXPECTATIVAS ANALÍTICAS
+───────────────────────────────────────────────────────────────
+CPL Esperado: ${formatarMoeda(cplEsperado2)}
+CPL Calculado: ${formatarMoeda(cplCalculado)}
+Leads/dia Esperados: ${leadsDiariosEsperados}
+Leads/dia Possíveis: ${leadsDiarios}
+Taxa de Conversão: ${taxaConversaoDe10} de cada 10 leads (${taxaConversao.toFixed(1)}%)
+
+💵 INVESTIMENTO DIÁRIO NECESSÁRIO
+───────────────────────────────────────────────────────────────
+Para entregar ${leadsDiariosEsperados} leads/dia com CPL de ${formatarMoeda(cplEsperado2)}:
+Investimento Diário Necessário: ${formatarMoeda(investimentoDiarioNecessario)}
+Investimento Mensal Necessário: ${formatarMoeda(investimentoDiarioNecessario * 30)}
+
+📱 PROJEÇÃO DE RESULTADOS
+───────────────────────────────────────────────────────────────
+Agendamentos Projetados/Mês: ${agendamentosProjetados}
+Meta de Agendamentos/Mês: ${metaAgendamentosMes}
+
+🏥 PROCEDIMENTOS
+───────────────────────────────────────────────────────────────
+HIGH TICKET:
+${procedimentosHighTicket}
+
+MÉDIO TICKET:
+${procedimentosMedioTicket}
+
+NÃO REALIZAM:
+${procedimentosNaoRealizam}
+
+📁 MATERIAIS E ACESSO
+───────────────────────────────────────────────────────────────
+Tem Driver com Materiais: ${temDriver}
+Link do Driver: ${linkDriver}
+CRO (Conselho Regional de Odontologia): ${cro}
+
+📱 INSTAGRAM
+───────────────────────────────────────────────────────────────
+Login: ${instagramLogin}
+Senha: ${instagramSenha}
+
+🎂 DATAS IMPORTANTES
+───────────────────────────────────────────────────────────────
+Data de Hoje: ${dataHojeFormatada}
+Aniversário Dr.: ${aniversarioDr}
+Aniversário Clínica: ${aniversarioClinica}
+Aniversário Cidade: ${aniversarioCidade}
+
+📱 CONTEÚDO E REDES SOCIAIS
+───────────────────────────────────────────────────────────────
+Frequência de Vídeos: ${frequenciaVideos}
+Frequência de Stories: ${frequenciaStorys}
+Equipamentos: ${equipamentosConteudo}
+Pontuação de Conteúdo: ${scoreConteudo}/100
+
+🎨 MATERIAIS E CRIATIVO
+───────────────────────────────────────────────────────────────
+${usarMateriais}
+
+📅 CALENDÁRIO DE PAGAMENTOS - TRÁFEGO PAGO
+───────────────────────────────────────────────────────────────
+${pagamentosHTML}
+Total: ${formatarMoeda(investimentoTotal)}
+
+⚠️ ANÁLISE DE RISCO FINAL
+───────────────────────────────────────────────────────────────
+Nível de Risco: ${riskLevel}
+Proporção Investimento/Faturamento: ${percentualRisco}%
+
+═══════════════════════════════════════════════════════════════
+            Dados prontos para disparo nos setores
+═══════════════════════════════════════════════════════════════`;
+
+            document.getElementById('summaryContent').textContent = resumo;
+        }
+
+        function copiarDados() {
+            const summaryContent = document.getElementById('summaryContent').textContent;
+
+            if (summaryContent.includes('Preencha o formulário')) {
+                mostrarNotificacao('❌ Preencha e clique em CALCULAR TUDO primeiro!');
+                return;
+            }
+
+            navigator.clipboard.writeText(summaryContent).then(() => {
+                mostrarNotificacao('✅ Copiado! Pronto para disparar!');
+            }).catch(() => {
+                mostrarNotificacao('❌ Erro ao copiar. Tente novamente.');
+            });
+        }
+
+        function mostrarNotificacao(mensagem) {
+            const notification = document.getElementById('notification');
+            notification.textContent = mensagem;
+            notification.classList.add('show');
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        function limparFormulario() {
+            document.querySelectorAll('input, select, textarea').forEach(campo => {
+                campo.value = '';
+            });
+
+            document.getElementById('erroContainer').innerHTML = '';
+            document.getElementById('riskLevel').textContent = 'Clique em CALCULAR TUDO';
+            document.getElementById('riskPercentage').textContent = '';
+            document.getElementById('summaryContent').textContent = 'Preencha o formulário e clique em "CALCULAR TUDO" para gerar o resumo completo.';
+            document.getElementById('recommendationsList').innerHTML = '<li>Preencha o formulário para receber análise</li>';
+            document.getElementById('recommendationsAnalytics').innerHTML = '<li>Preencha o formulário para receber análise</li>';
+            document.getElementById('projectionsContainer').innerHTML = '<p style="color: #b0b0b0; text-align: center; padding: 40px;">Preencha o formulário e clique em CALCULAR TUDO...</p>';
+
+            mostrarNotificacao('🗑️ Formulário limpo!');
+        }
+    </script>
+</body>
+</html>
